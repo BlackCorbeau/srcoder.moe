@@ -1,0 +1,7 @@
+.git/
+.github/
+.forgejo/
+.idea/
+.venv/
+shell.nix
+README.md
