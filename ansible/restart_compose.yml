@@ -5,11 +5,11 @@
     - name: docker compose down
       ansible.builtin.shell:
         cmd: docker compose down
-        chdir: /etc/compose/resume
+        chdir: /etc/compose/srcoder.moe
     - name: prune system
       ansible.builtin.shell:
         cmd: docker system prune -a -f
     - name: docker compose up -d
       ansible.builtin.shell:
         cmd: docker compose up -d
-        chdir: /etc/compose/resume
+        chdir: /etc/compose/srcoder.moe
