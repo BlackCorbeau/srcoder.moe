@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="srcoder.moe — личный сервер: Gitea, Matrix, Sharkey, Copyparty, Grafana и поиск 4get.">
+    <meta name="description" content="srcoder.moe — личный сервер: Gitea, Matrix, Sharkey, Copyparty, Grafana, FreshRSS и поиск 4get.">
     <title>srcoder.moe</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@
             </div>
 
             <div class="hero-stats" data-reveal>
-                <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-label">сервисов</span></div>
+                <div class="stat"><span class="stat-num" data-count="7">0</span><span class="stat-label">сервисов</span></div>
                 <div class="stat"><span class="stat-num" data-count="24">0</span><span class="stat-label">часа аптайма / 7 дней</span></div>
                 <div class="stat"><span class="stat-num" data-count="2025">0</span><span class="stat-label">год запуска</span></div>
             </div>
@@ -63,7 +63,7 @@
             <div class="section-head" data-reveal>
                 <span class="section-tag">// сервисы</span>
                 <h2 class="section-title">Что развёрнуто на сервере</h2>
-                <p class="section-desc">Шесть сервисов, закрывающих все базовые потребности — от кода до поиска.</p>
+                <p class="section-desc">Семь сервисов, закрывающих все базовые потребности — от кода до поиска.</p>
             </div>
 
             <div class="cards">
@@ -123,6 +123,18 @@
                            с машиной, ещё до того, как что-то сломается.</p>
                     </div>
                     <span class="card-badge">мониторинг</span>
+                </article>
+
+                <article class="card" data-reveal>
+                    <img class="card-icon" src="{{ url_for('static', filename='images/freshrss.svg')}}" alt="" loading="lazy">
+                    <div class="card-body">
+                        <h3>FreshRSS</h3>
+                        <p>Самохостируемый RSS-агрегатор: собирает ленты блогов, новостных
+                           сайтов и подкастов в одну спокойную читалку — без рекламы,
+                           алгоритмов и слежки. Подписки и история чтения хранятся
+                           на моём сервере и синхронизируются с любого устройства.</p>
+                    </div>
+                    <span class="card-badge">RSS / подписки</span>
                 </article>
 
                 <article class="card card-featured" data-reveal>
