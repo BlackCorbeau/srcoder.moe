@@ -1,11 +1,9 @@
 from flask import Flask, render_template
 
 from utils.listenbrainz import listenbrainz_bp
-from utils.ym import ym_bp
 
 app = Flask(__name__)
 app.register_blueprint(listenbrainz_bp)
-app.register_blueprint(ym_bp)
 
 @app.route("/")
 def index():
