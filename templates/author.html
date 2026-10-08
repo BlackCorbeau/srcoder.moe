@@ -251,26 +251,60 @@
         </section>
 
         <section class="section" id="listening">
-            <div class="ym-tracker" data-reveal>
-                <div class="ym-head">
-                    <div class="ym-title">
-                        <span class="ym-live"><span class="pulse"></span>live</span>
-                        <h2>Что я слушаю</h2>
-                    </div>
-                    <div class="ym-meta">
-                        <span class="ym-updated" id="ymUpdated">подключение…</span>
-                        <button class="ym-refresh" id="ymRefresh" type="button" aria-label="Обновить">↻</button>
+            <div class="activity-grid">
+                <div class="activity-col" data-reveal>
+                    <div class="ym-tracker">
+                        <div class="ym-head">
+                            <div class="ym-title">
+                                <span class="ym-live"><span class="pulse"></span>live</span>
+                                <h2>Что я слушаю</h2>
+                            </div>
+                            <div class="ym-meta">
+                                <span id="ymUpdated">подключение…</span>
+                                <button class="ym-refresh" id="ymRefresh" type="button" aria-label="Обновить">↻</button>
+                            </div>
+                        </div>
+
+                        <div class="ym-now" id="ymNow">
+                            <span class="ym-now-label"><span class="pulse"></span>играет сейчас</span>
+                            <div class="ym-now-body" id="ymNowBody">проверяю…</div>
+                        </div>
+
+                        <ol class="ym-list" id="ymHistory">
+                            <li class="ym-status" id="ymStatus">Загрузка истории…</li>
+                        </ol>
                     </div>
                 </div>
 
-                <div class="ym-now" id="ymNow">
-                    <span class="ym-now-label"><span class="pulse"></span>играет сейчас</span>
-                    <div class="ym-now-body" id="ymNowBody">проверяю…</div>
-                </div>
+                <div class="activity-col" data-reveal>
+                    <div class="steam-panel">
+                        <div class="ym-head">
+                            <div class="ym-title">
+                                <span class="ym-live"><span class="pulse"></span>live</span>
+                                <h2>Что я играю</h2>
+                            </div>
+                            <div class="ym-meta">
+                                <span id="steamUpdated">подключение…</span>
+                                <button class="ym-refresh" id="steamRefresh" type="button" aria-label="Обновить">↻</button>
+                            </div>
+                        </div>
 
-                <ol class="ym-list" id="ymHistory">
-                    <li class="ym-status" id="ymStatus">Загрузка истории…</li>
-                </ol>
+                        <div class="st-sub"><h3>Недавно играю</h3></div>
+                        <ol class="ym-list" id="steamRecent">
+                            <li class="ym-status">Загрузка…</li>
+                        </ol>
+
+                        <div class="st-sub"><h3>Больше всего времени</h3></div>
+                        <ol class="ym-list" id="steamTop">
+                            <li class="ym-status">Загрузка…</li>
+                        </ol>
+
+                        <p class="st-foot">
+                            <a class="inline-link" href="https://steamcommunity.com/profiles/76561199137306791" target="_blank" rel="noopener">профиль Steam</a>
+                            <span id="steamCount"></span>
+                        </p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -310,5 +344,6 @@
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script src="{{ url_for('static', filename='js/ym.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/steam.js') }}"></script>
 </body>
 </html>
