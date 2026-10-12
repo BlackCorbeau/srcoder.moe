@@ -1133,42 +1133,6 @@ a.ym-now-link:hover .ym-track-title { color: var(--accent); }
     box-shadow: 0 16px 40px rgba(244, 114, 182, .22);
 }
 
-/* ---------- нижняя строка футера / nix webring ---------- */
-.footer-bottom {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 24px 26px;
-    text-align: center;
-}
-
-.webring {
-    display: inline-flex;
-    justify-content: center;
-    gap: 6px;
-}
-
-.webring a {
-    display: inline-block;
-    min-width: 42px;
-    font-family: var(--mono);
-    font-size: .82rem;
-    letter-spacing: .06em;
-    color: var(--muted);
-    padding: 8px 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, .1);
-    background: rgba(255, 255, 255, .03);
-    transition: color .2s ease, border-color .2s ease, background .2s ease;
-}
-
-.webring a:hover {
-    color: var(--accent);
-    border-color: rgba(94, 234, 212, .4);
-    background: rgba(94, 234, 212, .08);
-}
-
-.webring .webring-main { font-weight: 600; letter-spacing: .1em; }
-
 /* ---------- появление ---------- */
 [data-reveal] {
     opacity: 0;
