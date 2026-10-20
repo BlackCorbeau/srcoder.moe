@@ -6,9 +6,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from flask import Blueprint, jsonify
-
-listenbrainz_bp = Blueprint("listenbrainz", __name__)
+from flask import jsonify
 
 LB_USERNAME = os.environ.get("LISTENBRAINZ_USERNAME", "").strip()
 LB_TOKEN = os.environ.get("LISTENBRAINZ_TOKEN", "").strip()
@@ -130,17 +128,3 @@ def _serve(cache, lock, ttl, fetch):
         cache["at"] = now
         cache["payload"] = payload
         return jsonify(payload), 200
-
-
-@listenbrainz_bp.route("/api/listenbrainz/recent")
-def listenbrainz_recent():
-    if not LB_USERNAME:
-        return jsonify(ok=False, error="LISTENBRAINZ_USERNAME is not set"), 503
-    return _serve(_HISTORY_CACHE, _HISTORY_LOCK, HISTORY_TTL, _fetch_recent)
-
-
-@listenbrainz_bp.route("/api/listenbrainz/now")
-def listenbrainz_now():
-    if not LB_USERNAME:
-        return jsonify(ok=False, error="LISTENBRAINZ_USERNAME is not set"), 503
-    return _serve(_NOW_CACHE, _NOW_LOCK, NOW_TTL, _fetch_now)

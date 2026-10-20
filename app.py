@@ -1,7 +1,7 @@
 from flask import Flask, render_template
 
-from utils.listenbrainz import listenbrainz_bp
-from utils.steam import steam_bp
+from controller.listenbrainz import listenbrainz_bp
+from controller.steam import steam_bp
 
 app = Flask(__name__)
 app.register_blueprint(listenbrainz_bp)

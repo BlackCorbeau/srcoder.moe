@@ -6,9 +6,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from flask import Blueprint, jsonify
 
-steam_bp = Blueprint("steam", __name__)
+from flask import jsonify
 
 STEAM_API_KEY = os.environ.get("STEAM_API_KEY", "").strip()
 STEAM_ID = os.environ.get("STEAM_ID", "76561199137306791").strip()
@@ -161,10 +160,3 @@ def _serve():
         _CACHE["at"] = now
         _CACHE["payload"] = payload
         return jsonify(payload), 200
-
-
-@steam_bp.route("/api/steam/activity")
-def steam_activity():
-    if not STEAM_API_KEY:
-        return jsonify(ok=False, error="STEAM_API_KEY is not set"), 503
-    return _serve()
