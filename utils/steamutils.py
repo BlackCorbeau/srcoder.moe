@@ -77,6 +77,14 @@ def _fetch():
         steamid=STEAM_ID,
         include_appinfo=1,
         include_played_free_games=1,
+        # Steam silently omits some owned products from GetOwnedGames and even
+        # lowers its own game_count to match, so the omission is invisible:
+        #   * include_free_sub       - free subscriptions (demos, launcher
+        #                              stubs, free-to-play titles like Dota 2)
+        #   * skip_unvetted_apps=0   - apps Steam considers "unvetted"
+        # Both flags only ever add entries back, never remove them.
+        include_free_sub=1,
+        skip_unvetted_apps=0,
     )
     summary_resp = _get("/ISteamUser/GetPlayerSummaries/v2/", steamids=STEAM_ID)
 
