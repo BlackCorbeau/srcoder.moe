@@ -1,11 +1,12 @@
 :root {
-    --bg: #0e1116;
-    --card: #161b22;
-    --line: #262d36;
-    --line-strong: #3a4553;
-    --ink: #e6edf3;
-    --muted: #8b98a5;
-    --accent: #3fb950;
+    --bg: #0A1430;
+    --card: #101c3a;
+    --line: #1d2d52;
+    --line-strong: #2a4070;
+    --ink: #e8f0fa;
+    --muted: #8ea3be;
+    --accent: #0297DE;
+    --accent-warm: #FC734D;
     --mono: 'JetBrains Mono', monospace;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -23,8 +24,8 @@ header { border-bottom: 1px solid var(--line-strong); background: var(--bg); pos
     font-family: var(--mono); padding: 6px 12px; border: 1px solid transparent;
 }
 .nav-links a:hover { color: var(--ink); border-color: var(--line); }
-.nav-links a.nav-cta { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 500; }
-.nav-links a.nav-cta:hover { color: #000; border-color: var(--accent); opacity: .9; }
+.nav-links a.nav-cta { background: var(--accent-warm); color: #0A1430; border-color: var(--accent-warm); font-weight: 500; }
+.nav-links a.nav-cta:hover { color: #0A1430; border-color: var(--accent-warm); opacity: .9; }
 
 .hero { padding: 80px 0 56px; border-bottom: 1px solid var(--line); }
 .hero .idx { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 20px; }

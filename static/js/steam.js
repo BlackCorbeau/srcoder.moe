@@ -21,7 +21,7 @@
 
     const IMG_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'>" +
-        "<rect width='48' height='48' rx='8' fill='#0c0e16'/>" +
+        "<rect width='48' height='48' rx='8' fill='#101c3a'/>" +
         "<text x='24' y='31' font-size='20' text-anchor='middle'>🎮</text></svg>"
     );
 
