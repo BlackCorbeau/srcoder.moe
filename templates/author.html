@@ -98,21 +98,40 @@
                 <div class="cell wide">
                     <h3>Проекты</h3>
                     <details open>
-                        <summary>Отказоустойчивый веб-хостинг в VK Cloud <span class="year">2026</span></summary>
+                        <summary>Вклад в CI проекта KolibriOS (open source) <span class="year">2026</span></summary>
                         <div class="body">
                             <div class="stack">
-                                <span class="stack-tag">Terraform</span><span class="stack-tag">Docker</span><span class="stack-tag">GitHub Actions</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">L7 LB</span>
+                                <span class="stack-tag">Gitea Actions</span><span class="stack-tag">Bash</span><span class="stack-tag">Python</span><span class="stack-tag">Git</span>
                             </div>
-                            Спроектировал облачную инфраструктуру: VPC с public/private-подсетями, 2 web-VM в приватном контуре, bastion и управляемую PostgreSQL; доступ через L7 Load Balancer. Terraform со S3 backend, CI/CD в GitHub Actions, проверка отказоустойчивости тестом <code>ab -n 1000 -c 10</code>.
+                            <ul>
+                                <li>Переработал workflow проверки стиля исходников ядра: CI определяет изменённые файлы <code>.asm</code> и <code>.inc</code> и проверяет только их; при изменении проверяющего скрипта или самого workflow запускается полная проверка.</li>
+                                <li>Добавил безопасную обработку имён файлов с пробелами и не-ASCII символами, сбор ошибок по всем проверяемым файлам и публикацию отчёта в CI Summary. Изменения приняты и слиты в основную ветку (Pull Request #782).</li>
+                            </ul>
                         </div>
                     </details>
                     <details>
-                        <summary>Мониторинг веб-инфраструктуры в VK Cloud <span class="year">2026</span></summary>
+                        <summary>Проверка отказоустойчивости веб-хостинга в VK Cloud <span class="year">2026</span></summary>
                         <div class="body">
                             <div class="stack">
-                                <span class="stack-tag">Terraform</span><span class="stack-tag">Prometheus</span><span class="stack-tag">Grafana</span><span class="stack-tag">Alertmanager</span><span class="stack-tag">Node Exporter</span>
+                                <span class="stack-tag">Terraform</span><span class="stack-tag">Docker</span><span class="stack-tag">GitHub Actions</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">L7 Load Balancer</span>
                             </div>
-                            Развернул 2 web-VM в приватной подсети, bastion/monitoring-VM и L7 Load Balancer с HTTP health-check. Установку сервисов автоматизировал через user_data и systemd; добавил алерт InstanceDown на недоступность узла более 5 минут.
+                            <ul>
+                                <li>Развернул инфраструктуру с двумя web-VM в приватной подсети, bastion и управляемой PostgreSQL; настроил L7 Load Balancer и сетевые правила доступа.</li>
+                                <li>Провёл проверку отказоустойчивости остановкой контейнера на одном web-сервере и нагрузочный прогон <code>ab -n 1000 -c 10</code>: 999 успешных запросов из 1000, 76.54 req/s.</li>
+                                <li>Настроил запуск Flask/Gunicorn в Docker и CI/CD в GitHub Actions с этапами plan → apply → destroy; параметры облака передаются через GitHub Secrets.</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Мониторинг и контроль доступности веб-инфраструктуры <span class="year">2026</span></summary>
+                        <div class="body">
+                            <div class="stack">
+                                <span class="stack-tag">Terraform</span><span class="stack-tag">Prometheus</span><span class="stack-tag">Grafana</span><span class="stack-tag">Alertmanager</span><span class="stack-tag">Node Exporter</span><span class="stack-tag">VK Cloud</span>
+                            </div>
+                            <ul>
+                                <li>Развернул monitoring-стенд: две web-VM, monitoring-VM и L7 Load Balancer с HTTP health-check; настроил сбор метрик с узлов каждые 15 секунд.</li>
+                                <li>Настроил алерт InstanceDown при недоступности узла более 5 минут и сетевые правила для мониторинговых endpoints.</li>
+                            </ul>
                         </div>
                     </details>
                     <details>
@@ -121,7 +140,22 @@
                             <div class="stack">
                                 <span class="stack-tag">Terraform</span><span class="stack-tag">GitHub Actions</span><span class="stack-tag">Kubernetes</span><span class="stack-tag">Argo CD</span><span class="stack-tag">Kustomize</span>
                             </div>
-                            Описал инфраструктуру и Kubernetes-ресурсы в Git (Deployment, Service, ConfigMap, Kustomize). Настроил validate/plan/apply в GitHub Actions и GitOps-синхронизацию через Argo CD.
+                            <ul>
+                                <li>Описал инфраструктуру VK Cloud и Kubernetes-ресурсы (Deployment, Service, ConfigMap, Kustomize); приложение разворачивается в двух репликах.</li>
+                                <li>Настроил pipeline с этапами validate, plan и apply; после применения инфраструктуры workflow получает IP балансировщика и обновляет ConfigMap в Git для последующей синхронизации Argo CD.</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Self-hosted Linux-инфраструктура и автоматизация конфигурации <span class="year">2025–2026</span></summary>
+                        <div class="body">
+                            <div class="stack">
+                                <span class="stack-tag">Linux</span><span class="stack-tag">Docker Compose</span><span class="stack-tag">Caddy</span><span class="stack-tag">Ansible</span><span class="stack-tag">Gitea</span><span class="stack-tag">Git</span>
+                            </div>
+                            <ul>
+                                <li>Разворачиваю и сопровождаю сервисы на Linux-серверах: reverse proxy, Git-, файловые и прикладные сервисы в Docker Compose; настраиваю доменную маршрутизацию, HTTPS и межсервисные сети.</li>
+                                <li>Автоматизирую конфигурацию серверов с Ansible, храню конфигурации и изменения в Git; выполняю диагностику состояния контейнеров, сервисов и сетевого взаимодействия.</li>
+                            </ul>
                         </div>
                     </details>
                 </div>
